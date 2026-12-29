@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'openai'
-
 # AiWriterController handles AI content generation and application.
 class AiWriterController < ApplicationController
   before_action :find_project_and_authorize
@@ -28,7 +26,7 @@ class AiWriterController < ApplicationController
     end
 
     begin
-      require 'openai'
+      require 'openai' # here, not at the top: production loads this file at boot
       client = OpenAI::Client.new(access_token: api_key)
       response = client.chat(parameters: build_chat_parameters(user_prompt))
       generated_text = response.dig("choices", 0, "message", "content")
