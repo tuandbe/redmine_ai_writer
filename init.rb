@@ -2,7 +2,7 @@ Redmine::Plugin.register :redmine_ai_writer do
   name 'Redmine AI Writer'
   author 'tuandbe'
   description 'This is a plugin for Redmine that uses AI to write content for issues.'
-  version '0.0.1'
+  version '0.0.2'
   url 'https://github.com/tuandbe/redmine_ai_writer'
   author_url 'https://github.com/tuandbe'
 

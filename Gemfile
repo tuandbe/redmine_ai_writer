@@ -2,4 +2,5 @@
 
 source "https://rubygems.org"
 
-gem "ruby-openai" 
+# Loaded on first use (ai_writer_controller), not at boot: saves memory.
+gem "ruby-openai", require: false

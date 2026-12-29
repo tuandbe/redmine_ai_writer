@@ -28,6 +28,7 @@ class AiWriterController < ApplicationController
     end
 
     begin
+      require 'openai'
       client = OpenAI::Client.new(access_token: api_key)
       response = client.chat(parameters: build_chat_parameters(user_prompt))
       generated_text = response.dig("choices", 0, "message", "content")
